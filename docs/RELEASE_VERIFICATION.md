@@ -11,8 +11,13 @@ npm run release:check
 
 The release gate runs the project checks, smoke coverage, and tarball consumer
 check declared in `package.json`. The locked install must leave
-`package-lock.json` unchanged. CI mirrors the same gate so pull requests
-exercise the install path and published package boundary on Node.js 20, 22, 24, and 26.
+`package-lock.json` unchanged. CI runs this gate as a required compatibility
+matrix on Node.js 20, 22, 24, and 26. A separate, non-blocking CI job runs the
+same gate on the latest Node.js release (`node`) to surface future-major
+compatibility issues early without expanding the declared support range. Treat
+that job as advisory; add a new fixed major to the support matrix and update the
+`engines` range only after reviewing compatibility and making an explicit
+support decision.
 
 `npm run package:smoke` must confirm the CLI bin, package entrypoint, skill
 instructions, release-readiness docs, changelog, contribution guide, security
